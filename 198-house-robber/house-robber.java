@@ -2,20 +2,21 @@ class Solution {
     public int rob(int[] nums) {
         int n = nums.length;
 
-        if(n==0) return n;
+        int[] dp = new int[n];
+        Arrays.fill(dp,-1);
+        return func(0,n,nums,dp);
+    }
 
-        if(n==1) return nums[0];
+    int func(int i,int n ,int[] nums,int[] dp)
+    {
+        if(i>=n) return 0;
 
-        int prev2 = nums[0];
-        int prev1 = Math.max(nums[0],nums[1]);
+        if(dp[i]!=-1) return dp[i];
+        int x=0,y=0;
 
-        for(int i=2;i<n;i++)
-        {
-            int curr = Math.max(prev1, prev2+nums[i]);
+        x = nums[i]+func(i+2,n,nums,dp);
+        y = func(i+1,n,nums,dp);
 
-            prev2 = prev1;
-            prev1 = curr;
-        }
-        return prev1;
+        return dp[i]=Math.max(x,y);
     }
 }
