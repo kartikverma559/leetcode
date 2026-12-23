@@ -2,33 +2,30 @@ class Solution {
     public int rob(int[] nums) {
         int n = nums.length;
 
-        if(n==0) return 0;
         if(n==1) return nums[0];
+        int[] dp1 = new int[n];
+        int[] dp2 = new int[n];
+        
+        Arrays.fill(dp1,-1);
+        Arrays.fill(dp2,-1);
 
-        int case1 = helper(nums,0,n-2);
-        int case2 = helper(nums,1,n-1);
+        int x = func(0,n-1,nums,dp1);
+        int y = func(1,n,nums,dp2);
 
-        return (int)Math.max(case1,case2);
-
+        return Math.max(x,y);
     }
 
-    int helper(int[] nums, int start,int end)
+    int func(int i,int n , int[] nums,int[] dp)
     {
+        if(i>=n) return 0;
 
-        if (start == end) return nums[start];
+        if(dp[i]!=-1) return dp[i];
+        int x=0,y=0;
 
+        x = nums[i]+func(i+2,n,nums,dp);
+        y = func(i+1,n,nums,dp);
 
-        int prev2 = nums[start];
-        int prev1 = Math.max(prev2,nums[start+1]);
-
-        for(int i=start+2;i<=end;i++)
-        {
-            int curr = Math.max(prev1,prev2+nums[i]);
-
-            prev2 = prev1;
-            prev1 = curr; 
-        }
-
-        return prev1;
+        return dp[i]=Math.max(x,y);
+        
     }
 }
