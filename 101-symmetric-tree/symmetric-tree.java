@@ -15,14 +15,19 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        if (root == null) return true;
-        return isMirror(root.left, root.right);
+        return func(root.left,root.right);
     }
-    public boolean isMirror(TreeNode node1, TreeNode node2) {
-        if (node1 == null && node2 == null) return true;
-        if (node1 == null || node2 == null) return false;
-        return (node1.val == node2.val) 
-            && isMirror(node1.left, node2.right)  
-            && isMirror(node1.right, node2.left);
+
+    boolean func(TreeNode root1,TreeNode root2)
+    {
+        if(root1==null && root2==null) return true;
+
+        if(root1==null || root2==null) return false;
+
+        if(root1.val!=root2.val) return false;
+
+        return func(root1.left,root2.right) && func(root1.right,root2.left);
     }
+
+   
 }
