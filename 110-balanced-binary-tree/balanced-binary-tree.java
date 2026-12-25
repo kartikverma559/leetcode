@@ -1,37 +1,40 @@
-
-class Pair {
-    boolean first;
-    int second;
-
-    Pair(boolean first, int second) {
-        this.first = first;
-        this.second = second;
-    }
-}
-
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
 class Solution {
-
     public boolean isBalanced(TreeNode root) {
-        return isBalancedFast(root).first;
+
+        if(root==null) return true;
+
+
+        int left = func(root.left);
+        int right = func(root.right);
+
+        if(Math.abs(left-right)>1) return false;
+
+        return isBalanced(root.left) && isBalanced(root.right);
+        
     }
 
-    public Pair isBalancedFast(TreeNode root) {
-        if (root == null) {
-            return new Pair(true, 0);
-        }
+    int func(TreeNode root)
+    {
+        if(root==null) return 0 ;
 
-        Pair left = isBalancedFast(root.left);
-        Pair right = isBalancedFast(root.right);
+        int left = func(root.left);
+        int right = func(root.right);
 
-        boolean leftAns = left.first;
-        boolean rightAns = right.first;
-
-        boolean diff = Math.abs(left.second - right.second) <= 1;
-
-        int height = Math.max(left.second, right.second) + 1;
-
-        boolean isBalanced = leftAns && rightAns && diff;
-
-        return new Pair(isBalanced, height);
+        return 1 + Math.max(left,right);
     }
 }
